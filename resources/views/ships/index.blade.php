@@ -22,13 +22,14 @@
                     <th>State</th>
                     </thead>
                     <tbody>
-                    @foreach($ships as $ship)
+                    @forelse($ships as $ship)
                         <tr>
                             <td>{{ $ship->id }}</td>
                             <td>
                                 <a href="#">{{ $ship->name }}</a>
                             </td>
                             <td>{{ $ship->class }}</td>
+                            <td>{{ $ship->holodeck?->type ?? 'Unassigned' }}</td>
                             <td>{{ $ship->crew_count }}</td>
                             <td>
                                 @if($ship->active)
@@ -38,7 +39,11 @@
                                 @endif
                             </td>
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="6">No starships found. Seed the database to load sample ships.</td>
+                        </tr>
+                    @endforelse
                     </tbody>
                 </table>
             </div>

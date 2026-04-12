@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\HolodeckController;
+use App\Http\Controllers\StarshipController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Article;
 use App\Http\Controllers\ArticleController;
@@ -22,11 +24,8 @@ Route::get('/', function () {
     return view('welcome', compact('latestArticles'));
 })->name('home');
 
-Route::get('/ships', function() {
-    return view('ships.index', [
-        'ships' => \App\Models\Starship::all()
-    ]);
-})->name('ships.index');
+Route::get('/ships', [StarshipController::class, 'index'])->name('ships.index');
 
 // Resource routes of the base pages. For more info on Resource Routes
 Route::resource('/articles', ArticleController::class);
+Route::resource('/holodecks', HolodeckController::class);
